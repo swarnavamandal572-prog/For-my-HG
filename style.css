@@ -1,0 +1,705 @@
+/* ==========================================
+   GOOGLE FONT
+========================================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    overflow:hidden;
+    background:linear-gradient(-45deg,#ff4d6d,#ff758f,#9b5de5,#5a189a);
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+    color:#fff;
+}
+
+/* ==========================================
+   ANIMATED BACKGROUND
+========================================== */
+
+@keyframes bgMove{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+/* ==========================================
+   PAGE SYSTEM
+========================================== */
+
+.page{
+
+position:absolute;
+
+width:100%;
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+
+padding:30px;
+
+opacity:0;
+
+visibility:hidden;
+
+transform:scale(.96);
+
+transition:all .7s ease;
+
+}
+
+.page.active{
+
+opacity:1;
+
+visibility:visible;
+
+transform:scale(1);
+
+}
+
+/* ==========================================
+   GLASS CARD
+========================================== */
+
+.glass{
+
+width:90%;
+
+max-width:750px;
+
+padding:45px;
+
+text-align:center;
+
+background:rgba(255,255,255,.12);
+
+border:1px solid rgba(255,255,255,.25);
+
+backdrop-filter:blur(18px);
+
+border-radius:30px;
+
+box-shadow:0 25px 60px rgba(0,0,0,.25);
+
+animation:cardUp 1s;
+
+}
+
+@keyframes cardUp{
+
+from{
+
+transform:translateY(50px);
+
+opacity:0;
+
+}
+
+to{
+
+transform:translateY(0);
+
+opacity:1;
+
+}
+
+}
+
+/* ==========================================
+   TITLES
+========================================== */
+
+.title{
+
+font-size:48px;
+
+font-weight:700;
+
+margin-bottom:35px;
+
+text-align:center;
+
+text-shadow:0 5px 15px rgba(0,0,0,.3);
+
+}
+
+#typing{
+
+font-size:56px;
+
+font-weight:800;
+
+line-height:1.2;
+
+margin-bottom:25px;
+
+}
+
+.subtitle{
+
+font-size:22px;
+
+line-height:1.8;
+
+margin-bottom:40px;
+
+opacity:.95;
+
+}
+
+/* ==========================================
+   BUTTON
+========================================== */
+
+.btn{
+
+padding:16px 45px;
+
+font-size:18px;
+
+font-weight:700;
+
+border:none;
+
+border-radius:60px;
+
+cursor:pointer;
+
+color:#ff2d75;
+
+background:#fff;
+
+transition:.35s;
+
+box-shadow:0 12px 30px rgba(0,0,0,.25);
+
+}
+
+.btn:hover{
+
+transform:translateY(-5px) scale(1.05);
+
+box-shadow:0 18px 35px rgba(0,0,0,.35);
+
+}
+
+.btn:active{
+
+transform:scale(.96);
+
+}
+
+/* ==========================================
+   LOADER
+========================================== */
+
+#loader{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+background:#ff4d88;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+
+z-index:99999;
+
+transition:1s;
+
+}
+
+.loader-heart{
+
+font-size:70px;
+
+animation:pulse 1s infinite;
+
+}
+
+#loader h2{
+
+margin-top:20px;
+
+font-size:28px;
+
+}
+
+@keyframes pulse{
+
+0%{
+
+transform:scale(1);
+
+}
+
+50%{
+
+transform:scale(1.2);
+
+}
+
+100%{
+
+transform:scale(1);
+
+}
+
+}
+
+/* ==========================================
+   FLOATING HEARTS
+========================================== */
+
+.heart{
+
+position:fixed;
+
+top:-50px;
+
+pointer-events:none;
+
+font-size:25px;
+
+animation:heartFall linear forwards;
+
+z-index:1;
+
+}
+
+@keyframes heartFall{
+
+0%{
+
+transform:translateY(-50px) rotate(0deg);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(110vh) rotate(360deg);
+
+opacity:0;
+
+}
+
+}
+/* ==========================================
+   ENVELOPE
+========================================== */
+
+.envelope-area{
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+.envelope{
+position:relative;
+width:340px;
+height:220px;
+background:#ff5c8a;
+border-radius:12px;
+cursor:pointer;
+box-shadow:0 25px 45px rgba(0,0,0,.35);
+transition:.5s;
+overflow:hidden;
+}
+
+.envelope:hover{
+transform:translateY(-10px);
+}
+
+.flap{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#ff7ea8;
+clip-path:polygon(0 0,100% 0,50% 55%);
+transform-origin:top;
+transition:1s;
+z-index:5;
+}
+
+.envelope.open .flap{
+transform:rotateX(180deg);
+}
+
+.letter{
+position:absolute;
+left:10%;
+bottom:-180px;
+width:80%;
+height:180px;
+background:#fff;
+border-radius:15px;
+padding:20px;
+transition:1s;
+z-index:2;
+overflow:auto;
+color:#444;
+}
+
+.envelope.open .letter{
+bottom:30px;
+}
+
+.letter h2{
+color:#ff2d75;
+margin-bottom:15px;
+text-align:center;
+}
+
+.next-btn{
+margin-top:40px;
+display:none;
+}
+
+/* ==========================================
+   QUOTES
+========================================== */
+
+.quote-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+width:90%;
+max-width:1100px;
+margin-bottom:40px;
+}
+
+.quote-card{
+padding:25px;
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(15px);
+border-radius:20px;
+font-size:20px;
+text-align:center;
+transition:.4s;
+box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+.quote-card:hover{
+transform:translateY(-8px) scale(1.04);
+}
+
+/* ==========================================
+   REASONS
+========================================== */
+
+.reason-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+width:90%;
+max-width:1100px;
+margin-bottom:40px;
+}
+
+.reason{
+padding:22px;
+background:rgba(255,255,255,.12);
+border-radius:20px;
+font-size:22px;
+backdrop-filter:blur(15px);
+transition:.35s;
+text-align:center;
+}
+
+.reason:hover{
+transform:scale(1.05);
+}
+
+/* ==========================================
+   GALLERY
+========================================== */
+
+.gallery{
+position:relative;
+width:90%;
+max-width:800px;
+height:450px;
+margin:30px auto;
+overflow:hidden;
+border-radius:25px;
+box-shadow:0 20px 40px rgba(0,0,0,.35);
+}
+
+.gallery-img{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:cover;
+opacity:0;
+transition:1s;
+}
+
+.gallery-img.active{
+opacity:1;
+}
+
+.gallery-text{
+font-size:24px;
+margin-top:20px;
+margin-bottom:30px;
+text-align:center;
+}
+
+/* ==========================================
+   FINAL PAGE
+========================================== */
+
+.final-card{
+max-width:850px;
+}
+
+#finalMessage{
+font-size:24px;
+line-height:2;
+margin-top:20px;
+}
+
+/* ==========================================
+   CONFETTI
+========================================== */
+
+#confetti{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:768px){
+
+#typing{
+font-size:34px;
+}
+
+.title{
+font-size:34px;
+}
+
+.subtitle{
+font-size:18px;
+}
+
+.glass{
+padding:30px;
+}
+
+.gallery{
+height:280px;
+}
+
+.envelope{
+width:280px;
+height:190px;
+}
+
+.btn{
+padding:14px 30px;
+font-size:16px;
+}
+
+}
+/* =========================
+SPARKLES
+========================= */
+
+.sparkle{
+
+position:fixed;
+
+width:8px;
+
+height:8px;
+
+background:white;
+
+border-radius:50%;
+
+box-shadow:0 0 15px white;
+
+pointer-events:none;
+
+animation:sparkleAnim linear forwards;
+
+z-index:999;
+
+}
+
+@keyframes sparkleAnim{
+
+0%{
+
+transform:scale(0);
+
+opacity:1;
+
+}
+
+50%{
+
+transform:scale(1.8);
+
+}
+
+100%{
+
+transform:scale(0);
+
+opacity:0;
+
+}
+
+}
+
+@keyframes fadePage{
+
+from{
+
+opacity:.2;
+
+transform:scale(.96);
+
+}
+
+to{
+
+opacity:1;
+
+transform:scale(1);
+
+}
+
+}
+/* =======================================
+SHOOTING STAR
+======================================= */
+
+.shooting-star{
+
+position:fixed;
+
+width:180px;
+
+height:3px;
+
+background:linear-gradient(to right,white,transparent);
+
+transform:rotate(-25deg);
+
+animation:shoot 2.5s linear forwards;
+
+z-index:999;
+
+}
+
+@keyframes shoot{
+
+0%{
+
+transform:translateX(0) rotate(-25deg);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateX(130vw) translateY(220px) rotate(-25deg);
+
+opacity:0;
+
+}
+
+}
+
+/* =======================================
+PETALS
+======================================= */
+
+.petal{
+
+position:fixed;
+
+top:-40px;
+
+pointer-events:none;
+
+animation:petalFall linear forwards;
+
+z-index:999;
+
+}
+
+@keyframes petalFall{
+
+0%{
+
+transform:translateY(-30px) rotate(0deg);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(110vh) rotate(720deg);
+
+opacity:0;
+
+}
+
+}

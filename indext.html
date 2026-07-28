@@ -1,0 +1,244 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Friendship Day ❤️</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ================= LOADER ================= -->
+
+<div id="loader">
+    <div class="loader-heart">❤️</div>
+    <h2>Loading Memories...</h2>
+</div>
+
+<!-- ================= FLOATING HEARTS ================= -->
+
+<div id="heart-container"></div>
+
+<!-- ================= PAGE 1 ================= -->
+
+<section class="page active" id="page1">
+
+    <div class="glass">
+
+        <h1 id="typing"></h1>
+
+        <p class="subtitle">
+            Every friendship has a story...
+            <br>
+            Ours is my favourite one. 🌸
+        </p>
+
+        <button onclick="nextPage(2)" class="btn">
+            Start Our Journey →
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ================= PAGE 2 ================= -->
+
+<section class="page" id="page2">
+
+    <div class="envelope-area">
+
+        <div class="envelope" onclick="openEnvelope()">
+
+            <div class="flap"></div>
+
+            <div class="letter">
+
+                <h2>Dear Bauni ❤️</h2>
+
+                <p id="letterText"></p>
+
+            </div>
+
+        </div>
+
+        <button
+            class="btn next-btn"
+            id="page2Next"
+            onclick="nextPage(3)">
+            Continue →
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ================= PAGE 3 ================= -->
+
+<section class="page" id="page3">
+
+    <h1 class="title">
+        Friendship Quotes 😛✨
+    </h1>
+
+    <div class="quote-grid">
+
+        <div class="quote-card">
+            Friends Forver.
+        </div>
+
+        <div class="quote-card">
+            Thank you for making my days brighter.
+        </div>
+
+        <div class="quote-card">
+            Every memory with you is super cool.
+        </div>
+
+        <div class="quote-card">
+            Best friends are forever.
+        </div>
+
+        <div class="quote-card">
+            Roblox gave me the best HG.
+        </div>
+
+        <div class="quote-card">
+            Happy Friendship Day ❤️
+        </div>
+
+    </div>
+
+    <button class="btn" onclick="nextPage(4)">
+        Next →
+    </button>
+
+</section>
+
+<!-- ================= PAGE 4 ================= -->
+
+<section class="page" id="page4">
+
+    <h1 class="title">
+        Reasons You're Special 💖
+    </h1>
+
+    <div class="reason-container">
+
+        <div class="reason">
+            ❤️ You always make me smile.
+        </div>
+
+        <div class="reason">
+            🌸 You're kind.
+        </div>
+
+        <div class="reason">
+            🤍 You're always supportive.
+        </div>
+
+        <div class="reason">
+            ✨ Thank you for every memory.
+        </div>
+
+        <div class="reason">
+            💝 Happy Friendship Day.
+        </div>
+
+    </div>
+
+    <button class="btn" onclick="nextPage(5)">
+        Our Memories →
+    </button>
+
+</section>
+
+<!-- ================= PAGE 5 ================= -->
+
+<section class="page" id="page5">
+
+    <h1 class="title">
+        Our Beautiful Memories 📸
+    </h1>
+
+    <div class="gallery">
+
+        <img src="photo1.jpg" class="gallery-img active">
+
+        <img src="photo2.jpg" class="gallery-img">
+
+        <img src="photo3.jpg" class="gallery-img">
+
+        <img src="photo4.jpg" class="gallery-img">
+
+        <img src="photo5.jpg" class="gallery-img">
+
+        <img src="photo6.jpg" class="gallery-img">
+
+    </div>
+
+    <p class="gallery-text">
+        Every picture tells a beautiful story. ❤️
+    </p>
+
+    <button class="btn" onclick="nextPage(6)">
+        One Last Surprise ✨
+    </button>
+
+</section>
+
+<!-- ================= PAGE 6 ================= -->
+
+<section class="page final-page" id="page6">
+
+    <div class="glass final-card">
+
+        <h1>
+            Happy Friendship Day ❤️
+        </h1>
+
+        <p id="finalMessage">
+
+            friends come n go ...
+            <br><br>
+
+            but i wish   ...
+            <br><br>
+
+            we will be always the best HB HG
+            I'll always be grateful for it.
+
+            <br><br>
+
+            Thanks for being my friend .
+
+            <br><br>
+
+            ❤️ Forever Friends ❤️
+
+        </p>
+
+        <button class="btn" onclick="fireworksShow()">
+            Celebrate 🎆
+        </button>
+
+    </div>
+
+</section>
+
+<!-- Confetti -->
+
+<canvas id="confetti"></canvas>
+
+<!-- JS -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
